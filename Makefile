@@ -14,7 +14,7 @@ RUN := $(COMPOSE) run --rm tools
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install dev build test test-watch lint format typecheck assets up down logs shell clean
+.PHONY: help install dev build test test-watch lint format typecheck assets up down logs smoke shell clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-11s\033[0m %s\n", $$1, $$2}'
@@ -61,6 +61,9 @@ down: ## Stop all containers
 
 logs: ## Follow container logs
 	$(COMPOSE) logs -f
+
+smoke: install up ## Scripted headless play session against the prod build (fails on console errors)
+	$(COMPOSE) run --rm smoke
 
 shell: install ## Open a shell in the Node tools container
 	$(COMPOSE) run --rm tools sh

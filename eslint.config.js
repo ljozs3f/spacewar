@@ -5,7 +5,15 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['node_modules/', 'dist/', 'coverage/', 'public/', 'assets-src/', '.serena/']),
+  globalIgnores([
+    'node_modules/',
+    'dist/',
+    'coverage/',
+    'test-results/',
+    'public/',
+    'assets-src/',
+    '.serena/',
+  ]),
   js.configs.recommended,
   {
     files: ['**/*.ts'],
@@ -29,7 +37,7 @@ export default defineConfig([
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['scripts/**/*.ts', 'vite.config.ts', 'eslint.config.js'],
+    files: ['scripts/**/*.ts', 'tests/e2e/**/*.ts', 'vite.config.ts', 'eslint.config.js'],
     languageOptions: { globals: globals.node },
   },
   prettier,

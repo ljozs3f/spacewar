@@ -38,3 +38,18 @@ services:
     ports:
       - '${PORT:-8080}:80'
     restart: unless-stopped
+
+  # Headless browser play session against the prod container (make smoke).
+  smoke:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    profiles: ['tools']
+    network_mode: 'service:web'
+    depends_on: [web]
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      HOME: /tmp
+      BASE_URL: http://localhost:80
+    command: ['node', 'tests/e2e/smoke.ts']

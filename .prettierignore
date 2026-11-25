@@ -1,6 +1,7 @@
 node_modules
 dist
 coverage
+test-results
 package-lock.json
 public/assets
 assets-src
