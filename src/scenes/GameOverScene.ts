@@ -5,6 +5,7 @@ import { sanitizeName } from '../logic/highscores';
 import { getServices, updateSettings } from '../services';
 import { COLORS, formatScore, monoStyle, textStyle } from '../ui/style';
 import { SCENES, type GameOverData, type HighScoresData } from './keys';
+import { onKeyDown } from '../game/keyEvents';
 
 const NAME_CHAR = /^[a-zA-Z0-9 .-]$/;
 
@@ -52,7 +53,7 @@ export class GameOverScene extends Phaser.Scene {
       },
     });
 
-    this.input.keyboard?.on('keydown', (event: KeyboardEvent) => this.onKey(event));
+    onKeyDown(this, null, (event) => this.onKey(event));
 
     void getServices()
       .highScores.qualifies(this.data_.score)

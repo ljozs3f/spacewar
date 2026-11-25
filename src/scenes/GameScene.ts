@@ -14,6 +14,7 @@ import { DebugOverlay } from '../game/DebugOverlay';
 import { Effects } from '../game/Effects';
 import { EnemyManager, type Enemy } from '../game/EnemyManager';
 import { Hud } from '../game/Hud';
+import { onKeyDown } from '../game/keyEvents';
 import { Player } from '../game/Player';
 import { PowerUpManager, type PowerUp } from '../game/PowerUps';
 import { Starfield } from '../game/Starfield';
@@ -542,9 +543,7 @@ export class GameScene extends Phaser.Scene {
 
   private setupDebug(): void {
     this.debug = new DebugOverlay(this);
-    const keyboard = this.input.keyboard;
-    if (!keyboard) return;
-    keyboard.on(`keydown-${DEBUG_CONTROLS.skipLevel}`, () => {
+    onKeyDown(this, DEBUG_CONTROLS.skipLevel, () => {
       if (this.phase === 'gameover' || this.phase === 'cleared') return;
       if (this.phase === 'intro') this.beginPlay();
       this.enemies.clearQueue();
@@ -552,7 +551,7 @@ export class GameScene extends Phaser.Scene {
       this.boss.deactivate();
       this.enemyBullets.clear();
     });
-    keyboard.on(`keydown-${DEBUG_CONTROLS.invincible}`, () => {
+    onKeyDown(this, DEBUG_CONTROLS.invincible, () => {
       this.invincible = !this.invincible;
       this.effects.popup(
         this.player.x,
@@ -561,13 +560,13 @@ export class GameScene extends Phaser.Scene {
         COLORS.good,
       );
     });
-    keyboard.on(`keydown-${DEBUG_CONTROLS.selfDestruct}`, () => {
+    onKeyDown(this, DEBUG_CONTROLS.selfDestruct, () => {
       const was = this.invincible;
       this.invincible = false;
       if (this.player.alive && this.phase !== 'gameover') this.playerHit();
       this.invincible = was;
     });
-    keyboard.on(`keydown-${DEBUG_CONTROLS.dropPowerUp}`, () => {
+    onKeyDown(this, DEBUG_CONTROLS.dropPowerUp, () => {
       const ids: PowerUpId[] = ['weapon', 'shield', 'life'];
       const id = ids[this.debugPowerUp++ % ids.length] as PowerUpId;
       this.powerUps.spawn(id, this.player.x, this.player.y - 220, this.debugPowerUp % WEAPON_ORDER.length);

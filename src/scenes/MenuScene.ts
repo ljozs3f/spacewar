@@ -8,6 +8,7 @@ import { fitToAsset } from '../game/textures';
 import { getServices, updateSettings } from '../services';
 import { COLORS, formatScore, monoStyle, textStyle } from '../ui/style';
 import { SCENES, type GameSceneData } from './keys';
+import { onKeyDown } from '../game/keyEvents';
 
 export class MenuScene extends Phaser.Scene {
   private starfield!: Starfield;
@@ -72,7 +73,7 @@ export class MenuScene extends Phaser.Scene {
     const footer = `v${GAME_VERSION}${LAUNCH.debug ? '   DEBUG MODE' : ''}`;
     this.add.text(12, GAME_HEIGHT - 26, footer, monoStyle(13, LAUNCH.debug ? COLORS.good : COLORS.dim));
 
-    this.input.keyboard?.on('keydown-H', () => this.scene.start(SCENES.highScores));
+    onKeyDown(this, 'H', () => this.scene.start(SCENES.highScores));
   }
 
   override update(_time: number, delta: number): void {

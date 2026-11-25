@@ -4,6 +4,7 @@ import { Controls } from '../game/Controls';
 import { getServices, updateSettings } from '../services';
 import { COLORS, monoStyle, textStyle } from '../ui/style';
 import { SCENES } from './keys';
+import { onKeyDown } from '../game/keyEvents';
 
 /** Overlay shown on top of the paused Game scene. */
 export class PauseScene extends Phaser.Scene {
@@ -37,7 +38,7 @@ export class PauseScene extends Phaser.Scene {
       .setDepth(DEPTH.overlay);
     this.refreshSound();
     this.controls = new Controls(this, ['pause', 'mute']);
-    this.input.keyboard?.on('keydown-Q', () => {
+    onKeyDown(this, 'Q', () => {
       this.scene.stop(SCENES.game);
       this.scene.start(SCENES.menu);
     });
