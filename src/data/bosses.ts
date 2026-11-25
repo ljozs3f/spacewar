@@ -18,7 +18,7 @@ export const BOSSES: Readonly<Record<BossId, BossDef>> = {
       { x: -0.3, y: 0.22 },
       { x: 0.3, y: 0.22 },
     ],
-    homeY: 150,
+    homeY: 172,
     weaveX: 230,
     drops: 3,
     color: 0xff4fd8,
