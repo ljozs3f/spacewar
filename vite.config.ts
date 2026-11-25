@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
-import { GAME_TITLE } from './src/config/game.ts';
+import { GAME_TITLE } from './src/config/title.ts';
 
 const PUBLIC_ASSETS_DIR = path.resolve(import.meta.dirname, 'public/assets');
 const VIRTUAL_ID = 'virtual:available-assets';
@@ -51,7 +51,7 @@ function availableAssetsPlugin(): Plugin {
   };
 }
 
-/** Injects the game title from `src/config/game.ts` into index.html. */
+/** Injects the game title from `src/config/title.ts` into index.html. */
 function titlePlugin(): Plugin {
   return {
     name: 'space-war:title',

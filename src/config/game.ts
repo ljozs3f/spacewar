@@ -1,10 +1,8 @@
 /**
- * Global game configuration and balancing numbers.
- * This module has no runtime imports, so it can be used by the Vite config and Node scripts too.
+ * Global game configuration and balancing numbers. Pure data, no Phaser imports.
  */
 
-/** The game's display name. Used for the page title, the menu (when no logo image exists) and docs. */
-export const GAME_TITLE = 'Space War';
+export { GAME_TITLE } from './title';
 export const GAME_VERSION = '0.1.0';
 
 /** Fixed logical resolution. The canvas is scaled to fit the browser window. */
