@@ -4,9 +4,9 @@
  */
 export const DIFFICULTY_CURVE = {
   enemySpeed: { base: 1, perLevel: 0.05, max: 1.8 },
-  diveIntervalMs: { base: 3200, factorPerLevel: 0.93, min: 700 },
+  diveIntervalMs: { base: 2800, factorPerLevel: 0.92, min: 650 },
   maxDivers: { base: 2, levelsPerStep: 2, max: 8 },
-  groupDiveChance: { base: 0.15, perLevel: 0.04, max: 0.6 },
+  groupDiveChance: { base: 0.2, perLevel: 0.04, max: 0.6 },
   fireRate: { base: 1, perLevel: 0.12, max: 3 },
   bulletSpeed: { base: 190, perLevel: 10, max: 420 },
   /** Chance that an enemy is upgraded one tier (drone to fighter, fighter to heavy). */

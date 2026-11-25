@@ -89,9 +89,9 @@ With `n = level - 1` (each value is capped):
 | Parameter               | Formula                            | Cap      |
 | ----------------------- | ---------------------------------- | -------- |
 | Enemy speed multiplier  | 1 + 0.05 n                         | 1.8      |
-| Time between dives      | 3200 ms x 0.93^n                   | ≥ 700 ms |
+| Time between dives      | 2800 ms x 0.92^n                   | ≥ 650 ms |
 | Max simultaneous divers | 2 + floor(n / 2)                   | 8        |
-| Group dive chance       | 0.15 + 0.04 n                      | 0.6      |
+| Group dive chance       | 0.2 + 0.04 n                       | 0.6      |
 | Enemy fire rate         | 1 + 0.12 n                         | 3.0      |
 | Enemy bullet speed      | 190 + 10 n px/s                    | 420      |
 | Enemy upgrade chance    | 0.04 x (level - 13), from level 14 | 0.5      |
