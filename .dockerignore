@@ -1,0 +1,9 @@
+.git
+.serena
+node_modules
+dist
+coverage
+assets-src
+*.log
+.env
+.env.*

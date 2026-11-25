@@ -1,0 +1,40 @@
+name: space-war
+
+# Shared settings for the Node containers. The project is bind-mounted, and the
+# container runs as your user so generated files (node_modules, public/assets) are yours.
+x-node: &node
+  build:
+    context: .
+    target: dev
+  image: space-war-node:local
+  user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+  working_dir: /app
+  volumes:
+    - .:/app
+  environment:
+    # Set to true if hot reload misses file changes (e.g. project on a Windows drive under WSL).
+    VITE_USE_POLLING: ${VITE_USE_POLLING:-false}
+
+services:
+  # Vite dev server with hot reload: http://localhost:5173
+  dev:
+    <<: *node
+    command: ['npm', 'run', 'dev']
+    ports:
+      - '${DEV_PORT:-5173}:5173'
+
+  # One-off commands (install, test, lint, assets). Used by the Makefile via `docker compose run`.
+  tools:
+    <<: *node
+    profiles: ['tools']
+    command: ['sh']
+
+  # Production build served by nginx: http://localhost:8080
+  web:
+    build:
+      context: .
+      target: prod
+    image: space-war-web:local
+    ports:
+      - '${PORT:-8080}:80'
+    restart: unless-stopped
