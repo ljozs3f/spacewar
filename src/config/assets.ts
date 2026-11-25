@@ -76,9 +76,9 @@ export const CHROMA_KEY = {
   color: { r: 255, g: 0, b: 255 },
   /** Pixels closer than this (RGB distance, 0-441) to the key colour become fully transparent. */
   tolerance: 70,
-  /** Pixels between tolerance and tolerance + softness get partial alpha (smooth edges). */
-  softness: 90,
-  /** Pixels within this radius of a transparent pixel get the pink spill removed. */
+  /** Edge pixels between tolerance and tolerance + softness get partial alpha (smooth edges). */
+  softness: 60,
+  /** Width in px of the edge band around removed background where soft alpha and despill apply. */
   despillRadius: 2,
   /** Alpha below this counts as empty when trimming borders. */
   trimAlphaThreshold: 10,
