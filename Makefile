@@ -14,10 +14,10 @@ RUN := $(COMPOSE) run --rm tools
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install dev build test test-watch lint format typecheck assets up down logs smoke shell clean
+.PHONY: help install dev build test test-watch lint format typecheck assets assets-clean up down logs smoke shell clean
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-11s\033[0m %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-13s\033[0m %s\n", $$1, $$2}'
 
 # Install dependencies whenever the lockfile changes.
 node_modules/.package-lock.json: package.json package-lock.json
@@ -52,6 +52,9 @@ typecheck: install ## Type-check only
 assets: install ## Process assets-src/*.png into public/assets/
 	$(RUN) npm run assets
 
+assets-clean: install ## Like assets, and delete processed images whose source is gone
+	$(RUN) npm run assets -- --clean
+
 up: ## Build and start the production container (default http://localhost:8080)
 	$(COMPOSE) up -d --build web
 	@echo "Space War is running at http://localhost:$(PORT)"
@@ -68,5 +71,5 @@ smoke: install up ## Scripted headless play session against the prod build (fail
 shell: install ## Open a shell in the Node tools container
 	$(COMPOSE) run --rm tools sh
 
-clean: ## Remove build output and node_modules/
-	rm -rf dist coverage node_modules
+clean: ## Remove build output, test output and node_modules/
+	rm -rf dist coverage test-results node_modules

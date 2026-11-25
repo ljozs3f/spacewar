@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { GAME_WIDTH, HIGH_SCORES } from '../config/game';
+import { GAME_HEIGHT, GAME_WIDTH, HIGH_SCORES } from '../config/game';
 import { Starfield } from '../game/Starfield';
 import { sanitizeName } from '../logic/highscores';
 import { getServices, updateSettings } from '../services';
@@ -39,6 +39,14 @@ export class GameOverScene extends Phaser.Scene {
       .text(cx, 200, `SCORE  ${formatScore(this.data_.score)}`, monoStyle(28, COLORS.warn))
       .setOrigin(0.5);
     this.add.text(cx, 240, `REACHED LEVEL ${this.data_.level}`, monoStyle(18, COLORS.dim)).setOrigin(0.5);
+    this.add
+      .text(
+        cx,
+        GAME_HEIGHT - 30,
+        `SEED ${this.data_.seed}  (replay with ?seed=${this.data_.seed})`,
+        monoStyle(12, COLORS.dim),
+      )
+      .setOrigin(0.5);
     this.nameText = this.add.text(cx, 340, '', monoStyle(34)).setOrigin(0.5);
     this.prompt = this.add
       .text(cx, 400, '', textStyle(18, COLORS.accent, { align: 'center' }))
