@@ -25,11 +25,11 @@ All balancing numbers live in `src/config/` and `src/data/`; the values below ar
 
 ### Enemies
 
-| Type    | HP  | Score (formation / attacking) | Speed | Behaviour                                     | Shots              |
-| ------- | --- | ----------------------------- | ----- | --------------------------------------------- | ------------------ |
-| Drone   | 1   | 50 / 100                      | 1.0x  | Dives alone or as a wingman, wraps around     | Rare straight shot |
-| Fighter | 2   | 80 / 160                      | 1.15x | Fast dives, leads groups of drones            | Aimed shots        |
-| Heavy   | 4   | 150 / 300                     | 0.85x | Slow dive with a U-turn back into formation   | 3-way aimed spread |
+| Type    | HP  | Score (formation / attacking) | Speed | Behaviour                                   | Shots              |
+| ------- | --- | ----------------------------- | ----- | ------------------------------------------- | ------------------ |
+| Drone   | 1   | 50 / 100                      | 1.0x  | Dives alone or as a wingman, wraps around   | Rare straight shot |
+| Fighter | 2   | 80 / 160                      | 1.15x | Fast dives, leads groups of drones          | Aimed shots        |
+| Heavy   | 4   | 150 / 300                     | 0.85x | Slow dive with a U-turn back into formation | 3-way aimed spread |
 
 "Attacking" means entering or diving. Ramming the player destroys the enemy and costs the player a life.
 
@@ -46,10 +46,10 @@ All balancing numbers live in `src/config/` and `src/data/`; the values below ar
 
 Two types with three levels each. Every bullet does 1 damage.
 
-| Weapon  | Level 1               | Level 2               | Level 3                        |
-| ------- | --------------------- | --------------------- | ------------------------------ |
-| Blaster | 1 shot, every 180 ms  | 2 parallel, 160 ms    | 3 shots (outer ones +-4 deg), 140 ms |
-| Spread  | 3-way +-10 deg, 260 ms | 5-way +-20 deg, 240 ms | 7-way +-30 deg, 220 ms         |
+| Weapon  | Level 1                | Level 2                | Level 3                              |
+| ------- | ---------------------- | ---------------------- | ------------------------------------ |
+| Blaster | 1 shot, every 180 ms   | 2 parallel, 160 ms     | 3 shots (outer ones +-4 deg), 140 ms |
+| Spread  | 3-way +-10 deg, 260 ms | 5-way +-20 deg, 240 ms | 7-way +-30 deg, 220 ms               |
 
 Holding fire auto-fires at the weapon's interval.
 
@@ -57,11 +57,11 @@ Holding fire auto-fires at the weapon's interval.
 
 Dropped by destroyed enemies and fall slowly toward the bottom.
 
-| Power-up   | Effect                                                                                                                                                    |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Power-up   | Effect                                                                                                                                                                              |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Weapon     | Its colour alternates between Blaster (blue) and Spread (orange) every 1.2 s. Same type as yours: +1 level. Other type: switch to it and keep the level. At max level: +500 points. |
-| Shield     | Bubble for 8 s that absorbs bullets and destroys enemies that ram you.                                                                                    |
-| Extra life | +1 life (max 9). At most one drops per level.                                                                                                             |
+| Shield     | Bubble for 8 s that absorbs bullets and destroys enemies that ram you.                                                                                                              |
+| Extra life | +1 life (max 9). At most one drops per level.                                                                                                                                       |
 
 Drop chance per kill: drone 3 %, fighter 6 %, heavy 15 %. Item weights: weapon 55, shield 30, life 15.
 
@@ -99,15 +99,15 @@ With `n = level - 1` (each value is capped):
 
 ## Controls
 
-| Action           | Keys                                  |
-| ---------------- | ------------------------------------- |
-| Move             | Left/Right arrows or A/D              |
-| Move up/down     | Up/Down or W/S (only if enabled)      |
-| Fire             | Space (hold for auto fire)            |
-| Bomb             | B or Shift                            |
-| Pause            | P or Esc                              |
-| Mute             | M                                     |
-| Debug (debug=1)  | N skip level, I invincible, K self-destruct, U drop power-up |
+| Action          | Keys                                                         |
+| --------------- | ------------------------------------------------------------ |
+| Move            | Left/Right arrows or A/D                                     |
+| Move up/down    | Up/Down or W/S (only if enabled)                             |
+| Fire            | Space (hold for auto fire)                                   |
+| Bomb            | B or Shift                                                   |
+| Pause           | P or Esc                                                     |
+| Mute            | M                                                            |
+| Debug (debug=1) | N skip level, I invincible, K self-destruct, U drop power-up |
 
 The bomb is a simple screen clear (destroys normal enemies, damages the boss, removes enemy bullets).
 The player starts with one per game; bomb pickups come with Phase 2.
